@@ -96,6 +96,27 @@ php artisan schedule:work
 
 ---
 
+## Admin Bulk Cancellation (`orders:cancel-all`)
+
+> **Warning (Admin Tool Only):** Unlike the public API endpoint `POST /api/v1/orders/{order_number}/cancel` (which only allows cancelling `pending` orders), `orders:cancel-all` is a CLI admin command that safely cancels **all** non-cancelled orders (`pending`, `processing`, `completed`, and `failed`), locks rows in MySQL inside per-order transactions, and returns their stock without deleting invoice files or sending emails. Already-cancelled orders are skipped so stock is never returned twice.
+
+Preview what would happen without making any database changes:
+```bash
+php artisan orders:cancel-all --dry-run
+```
+
+Run interactively (prompts for confirmation before changing anything):
+```bash
+php artisan orders:cancel-all
+```
+
+Run non-interactively (skips the confirmation prompt):
+```bash
+php artisan orders:cancel-all --force
+```
+
+---
+
 ## Running Tests
 
 Run the full automated test suite (uses an in-memory SQLite database configured in `phpunit.xml`):
